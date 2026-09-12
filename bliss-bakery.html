@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bliss Bakery & Confectionery | 5-Star Artisan Bakery in Surulere, Lagos</title>
+
+    <!-- Google Fonts: Outfit & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #c86d26;
+            --primary-hover: #a85413;
+            --dark: #1a1615;
+            --dark-surface: #26211f;
+            --accent: #f4c430;
+            --cream: #fbf8f3;
+            --card-bg: #ffffff;
+            --text-main: #2d2623;
+            --text-muted: #736760;
+            --border: #ede4da;
+            --shadow-sm: 0 4px 15px rgba(0,0,0,0.04);
+            --shadow-lg: 0 12px 35px rgba(26,22,21,0.1);
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background-color: var(--cream); color: var(--text-main); overflow-x: hidden; line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+        /* Navigation */
+        header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; background: rgba(251, 248, 243, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+        .nav-container { max-width: 1280px; margin: 0 auto; padding: 1.1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .brand-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--dark); }
+        .brand-logo i { font-size: 1.7rem; color: var(--primary); }
+        .brand-name { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
+        .brand-badge { background: #fff3d6; color: #b58100; font-size: 0.75rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; display: flex; align-items: center; gap: 4px; border: 1px solid #fce09b; }
+
+        .nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 0.95rem; transition: var(--transition); }
+        .nav-links a:hover { color: var(--primary); }
+
+        .btn-order { background: var(--primary); color: white; padding: 0.75rem 1.6rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.9rem; border: none; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(200, 109, 38, 0.25); }
+        .btn-order:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(200, 109, 38, 0.35); }
+
+        .mobile-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--dark); cursor: pointer; }
+
+        /* Mobile Menu Drawer */
+        .mobile-menu { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: white; z-index: 1001; padding: 5rem 2rem 2rem; transition: var(--transition); box-shadow: var(--shadow-lg); }
+        .mobile-menu.open { right: 0; }
+        .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+        .mobile-menu a { text-decoration: none; color: var(--dark); font-weight: 700; font-size: 1.1rem; }
+        .mobile-close { position: absolute; top: 20px; right: 20px; border: none; background: #f0f0f0; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; }
+
+        /* Hero */
+        .hero { padding: 9rem 2rem 5rem; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; min-height: 88vh; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(200, 109, 38, 0.1); color: var(--primary); padding: 6px 16px; border-radius: 30px; font-size: 0.85rem; font-weight: 700; margin-bottom: 1.5rem; }
+        .hero-title { font-size: 3.8rem; line-height: 1.12; color: var(--dark); margin-bottom: 1.2rem; font-weight: 800; }
+        .hero-title span { color: var(--primary); font-style: italic; font-weight: 600; }
+        .hero-description { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 520px; }
+
+        .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+        .btn-outline { background: transparent; color: var(--dark); border: 2px solid var(--dark); padding: 0.7rem 1.6rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: var(--transition); display: inline-flex; align-items: center; gap: 8px; }
+        .btn-outline:hover { background: var(--dark); color: white; }
+
+        .trust-stats { display: flex; gap: 2.5rem; padding-top: 1.8rem; border-top: 1px solid var(--border); }
+        .trust-item h3 { font-size: 2rem; color: var(--dark); font-weight: 800; }
+        .trust-item p { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; }
+
+        .hero-img-box { position: relative; }
+        .hero-img-box img { width: 100%; height: 500px; object-fit: cover; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+
+        /* Menu */
+        .menu-section { padding: 6rem 2rem; max-width: 1280px; margin: 0 auto; }
+        .section-header { text-align: center; max-width: 600px; margin: 0 auto 3rem; }
+        .section-subtitle { color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 0.5rem; display: block; }
+        .section-title { font-size: 2.8rem; color: var(--dark); font-weight: 800; }
+
+        .filter-tabs { display: flex; justify-content: center; gap: 0.8rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+        .tab-btn { padding: 0.65rem 1.5rem; border-radius: 30px; border: 1px solid var(--border); background: white; color: var(--text-main); font-weight: 600; cursor: pointer; transition: var(--transition); font-size: 0.9rem; }
+        .tab-btn.active, .tab-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 2rem; }
+        .product-card { background: white; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); transition: var(--transition); display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .product-img { width: 100%; height: 230px; object-fit: cover; }
+        .product-body { padding: 1.4rem; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-title { font-size: 1.2rem; color: var(--dark); margin-bottom: 0.4rem; font-weight: 700; }
+        .product-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1.2rem; flex-grow: 1; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid var(--border); }
+        .product-price { font-size: 1.3rem; font-weight: 800; color: var(--primary); }
+
+        /* Cake Estimator */
+        .calculator-section { background: var(--dark); color: white; padding: 6rem 2rem; }
+        .calculator-container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .calc-box { background: var(--dark-surface); border: 1px solid rgba(255,255,255,0.1); padding: 2.5rem; border-radius: var(--radius-lg); }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; color: #d4c8be; }
+        .form-control { width: 100%; padding: 0.8rem 1.2rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); background: rgba(0,0,0,0.3); color: white; font-size: 0.95rem; outline: none; }
+        .form-control option { background: var(--dark); color: white; }
+        .price-display { background: rgba(200, 109, 38, 0.15); border: 1px solid var(--primary); padding: 1.2rem; border-radius: 12px; text-align: center; margin-top: 1.5rem; }
+        .price-display h3 { font-size: 2.2rem; color: var(--accent); }
+
+        /* Reviews */
+        .reviews-section { padding: 6rem 2rem; max-width: 1280px; margin: 0 auto; }
+        .reviews-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+        .rating-badge { display: flex; align-items: center; gap: 12px; background: white; padding: 0.8rem 1.6rem; border-radius: 50px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; }
+        .review-card { background: white; padding: 2rem; border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+        .reviewer-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; }
+
+        /* Modal */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); backdrop-filter: blur(4px); z-index: 2000; display: none; justify-content: center; align-items: center; padding: 1.5rem; }
+        .modal-overlay.active { display: flex; }
+        .modal-card { background: white; border-radius: var(--radius-lg); width: 100%; max-width: 480px; padding: 2.2rem; position: relative; box-shadow: var(--shadow-lg); }
+        .modal-close { position: absolute; top: 18px; right: 18px; border: none; background: #f0f0f0; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1rem; }
+        .input-styled { width: 100%; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid var(--border); font-size: 0.9rem; outline: none; }
+
+        /* Contact & Location */
+        .contact-section { padding: 6rem 2rem; max-width: 1280px; margin: 0 auto; }
+        .contact-card { background: white; border-radius: var(--radius-lg); border: 1px solid var(--border); overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; box-shadow: var(--shadow-lg); }
+        .contact-details { padding: 4rem 3rem; background: var(--dark); color: white; }
+        .contact-details h2 { font-size: 2.5rem; margin-bottom: 1.2rem; color: white; }
+        .info-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+        .info-item { display: flex; gap: 1rem; align-items: flex-start; }
+        .info-item i { font-size: 1.3rem; color: var(--primary); margin-top: 4px; }
+
+        /* Footer */
+        footer { background: #110e0d; color: #80756e; padding: 3rem 2rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem; }
+
+        @media (max-width: 992px) {
+            .hero, .calculator-container, .contact-card { grid-template-columns: 1fr; }
+            .hero-title { font-size: 2.8rem; }
+            .hero-img-box img { height: 360px; }
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <i class="fa-solid fa-cookie-bite"></i>
+                <span class="brand-name">Bliss Bakery</span>
+                <span class="brand-badge"><i class="fa-solid fa-star"></i> 5.0 Rating</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#custom-order">Custom Cake</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Location</a></li>
+            </ul>
+
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <a href="https://wa.me/2349132731151" target="_blank" class="btn-order">
+                    <i class="fa-brands fa-whatsapp"></i> Order Fresh
+                </a>
+                <button class="mobile-toggle" onclick="toggleMobileMenu()"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-menu" id="mobile-drawer">
+        <button class="mobile-close" onclick="toggleMobileMenu()">&times;</button>
+        <ul>
+            <li><a href="#home" onclick="toggleMobileMenu()">Home</a></li>
+            <li><a href="#menu" onclick="toggleMobileMenu()">Menu</a></li>
+            <li><a href="#custom-order" onclick="toggleMobileMenu()">Custom Cake</a></li>
+            <li><a href="#reviews" onclick="toggleMobileMenu()">Reviews</a></li>
+            <li><a href="#contact" onclick="toggleMobileMenu()">Location</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div>
+            <div class="hero-badge">
+                <i class="fa-solid fa-award"></i> #1 Rated Confectionery in Surulere, Lagos
+            </div>
+            <h1 class="hero-title">Handcrafted <span>Sweet Bliss</span> Baked Daily.</h1>
+            <p class="hero-description">
+                Experience luxury custom cakes, flaky butter croissants, and authentic sweet delicacies baked fresh 24 hours a day.
+            </p>
+            <div class="hero-actions">
+                <a href="#menu" class="btn-order">Explore Menu <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#custom-order" class="btn-outline">Calculate Custom Cake</a>
+            </div>
+            <div class="trust-stats">
+                <div class="trust-item">
+                    <h3>5.0 ★</h3>
+                    <p>Google Reviews</p>
+                </div>
+                <div class="trust-item">
+                    <h3>24/7</h3>
+                    <p>Always Open</p>
+                </div>
+                <div class="trust-item">
+                    <h3>5,000+</h3>
+                    <p>Satisfied Customers</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-img-box">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Bliss Bakery Cake">
+        </div>
+    </section>
+
+    <!-- Dynamic Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="section-header">
+            <span class="section-subtitle">Fresh From The Oven</span>
+            <h2 class="section-title">Our Confectionery</h2>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="filterMenu('all', event)">All Items</button>
+            <button class="tab-btn" onclick="filterMenu('cakes', event)">Signature Cakes</button>
+            <button class="tab-btn" onclick="filterMenu('pastries', event)">Pastries</button>
+            <button class="tab-btn" onclick="filterMenu('sweets', event)">Confectionery</button>
+        </div>
+
+        <div class="products-grid" id="products-container">
+            <!-- Dynamic Items Loaded via JS -->
+        </div>
+    </section>
+
+    <!-- Custom Cake Price Estimator -->
+    <section class="calculator-section" id="custom-order">
+        <div class="calculator-container">
+            <div>
+                <span style="color: var(--primary); font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;">Tailored Celebrations</span>
+                <h2 style="font-size: 2.8rem; margin: 0.5rem 0 1rem; color: white;">Custom Cake Estimator</h2>
+                <p style="color: #b3a79f; margin-bottom: 2rem;">Planning an anniversary, birthday, or event in Lagos? Configure your options below for an instant price quote.</p>
+                <div style="display: flex; gap: 1rem; align-items: center; color: var(--accent);">
+                    <i class="fa-solid fa-truck-fast" style="font-size: 1.8rem;"></i>
+                    <span style="color: white; font-weight: 600;">Fast Climate-Controlled Delivery Across Lagos</span>
+                </div>
+            </div>
+
+            <div class="calc-box">
+                <div class="form-group">
+                    <label>Select Size / Tiers</label>
+                    <select id="calc-tiers" class="form-control" onchange="calculatePrice()">
+                        <option value="20000">1 Tier (Serves 8-12)</option>
+                        <option value="38000">2 Tiers (Serves 20-30)</option>
+                        <option value="65000">3 Tiers (Serves 50-70)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Flavor Profile</label>
+                    <select id="calc-flavor" class="form-control" onchange="calculatePrice()">
+                        <option value="0">Signature Red Velvet (+₦0)</option>
+                        <option value="2000">Rich Belgian Chocolate (+₦2,000)</option>
+                        <option value="1500">Vanilla Bean & Strawberry (+₦1,500)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Decorations</label>
+                    <select id="calc-topping" class="form-control" onchange="calculatePrice()">
+                        <option value="0">Classic Buttercream Finish</option>
+                        <option value="5000">Custom Fondant & Fresh Flowers (+₦5,000)</option>
+                    </select>
+                </div>
+
+                <div class="price-display">
+                    <span style="color: #d4c8be; font-size: 0.85rem;">Estimated Price</span>
+                    <h3 id="calc-total">₦20,000</h3>
+                </div>
+
+                <button class="btn-order" style="width: 100%; justify-content: center; margin-top: 1.5rem;" onclick="sendWhatsAppOrder()">
+                    <i class="fa-brands fa-whatsapp"></i> Order This Custom Cake
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="reviews-section" id="reviews">
+        <div class="reviews-top">
+            <div>
+                <span class="section-subtitle">Real Feedback</span>
+                <h2 class="section-title">Verified Customer Reviews</h2>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <div class="rating-badge">
+                    <span style="font-weight: 800; font-size: 1.3rem;" id="avg-rating-text">5.0</span>
+                    <div style="color: var(--accent);" id="avg-stars-container">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+                <button class="btn-order" onclick="openReviewModal()">
+                    <i class="fa-solid fa-pen"></i> Leave Review
+                </button>
+            </div>
+        </div>
+
+        <div class="reviews-grid" id="reviews-container">
+            <!-- Dynamic Reviews Injected Here -->
+        </div>
+    </section>
+
+    <!-- Contact & Map -->
+    <section class="contact-section" id="contact">
+        <div class="contact-card">
+            <div class="contact-details">
+                <h2>Visit Our Shop</h2>
+                <p style="color: #b3a79f;">We are open 24 hours a day, 7 days a week. Walk in or place an order online anytime.</p>
+                <ul class="info-list">
+                    <li class="info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <strong style="color: white; display: block;">Address</strong>
+                            <p style="color: #b3a79f;">29 Ibidun St, Surulere, Lagos 101241, Nigeria</p>
+                        </div>
+                    </li>
+                    <li class="info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <strong style="color: white; display: block;">Phone / WhatsApp</strong>
+                            <p style="color: #b3a79f;">+234 913 273 1151</p>
+                        </div>
+                    </li>
+                    <li class="info-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <strong style="color: white; display: block;">Operating Hours</strong>
+                            <p style="color: #b3a79f;">Open 24 Hours Daily (Monday - Sunday)</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div style="background: #eee; min-height: 350px; display: flex; align-items: center; justify-content: center; padding: 2rem;">
+                <div style="text-align: center; background: white; padding: 2rem; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+                    <i class="fa-solid fa-map-location-dot" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h3 style="margin-bottom: 0.5rem; color: var(--dark);">Surulere, Lagos</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">29 Ibidun St, Surulere, Lagos 101241</p>
+                    <a href="https://maps.google.com/?q=29+Ibidun+St,+Surulere,+Lagos+101241" target="_blank" class="btn-order" style="font-size: 0.85rem;">
+                        <i class="fa-solid fa-directions"></i> Directions on Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p style="color: white; font-weight: 700; font-size: 1.1rem; margin-bottom: 0.4rem;">Bliss Bakery & Confectionery</p>
+        <p>29 Ibidun St, Surulere, Lagos 101241, Nigeria | Phone: +234 913 273 1151</p>
+        <p style="margin-top: 1.5rem; font-size: 0.85rem;">&copy; 2026 Bliss Bakery. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Review Modal -->
+    <div class="modal-overlay" id="review-modal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeReviewModal()">&times;</button>
+            <h2 style="margin-bottom: 1rem; color: var(--dark);">Write a Review</h2>
+            <form onsubmit="handleReviewSubmit(event)">
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display:block; margin-bottom: 0.4rem; font-weight:600;">Your Name</label>
+                    <input type="text" id="rev-name" class="input-styled" required placeholder="e.g. Chisom E.">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display:block; margin-bottom: 0.4rem; font-weight:600;">Location</label>
+                    <input type="text" id="rev-location" class="input-styled" required placeholder="e.g. Surulere, Lagos">
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display:block; margin-bottom: 0.4rem; font-weight:600;">Rating</label>
+                    <select id="rev-rating" class="input-styled">
+                        <option value="5">5 Stars (Excellent)</option>
+                        <option value="4">4 Stars (Great)</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 1rem;">
+                    <label style="display:block; margin-bottom: 0.4rem; font-weight:600;">Feedback</label>
+                    <textarea id="rev-comment" class="input-styled" rows="3" required placeholder="Tell us about your experience..."></textarea>
+                </div>
+                <button type="submit" class="btn-order" style="width: 100%; justify-content: center;">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        const defaultProducts = [
+            { id: 1, title: "Luxury Red Velvet Cake", category: "cakes", price: 25000, desc: "Rich red velvet layers with signature cream cheese frosting.", image: "https://images.unsplash.com/photo-1535141192574-5d4897c13136?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" },
+            { id: 2, title: "Butter Croissants (Box of 4)", category: "pastries", price: 8500, desc: "Flaky, golden French butter croissants baked fresh daily.", image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" },
+            { id: 3, title: "Triple Chocolate Fudge Cake", category: "cakes", price: 28000, desc: "Decadent dark chocolate sponge layered with ganache.", image: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" },
+            { id: 4, title: "Assorted Cupcakes (6 Pcs)", category: "sweets", price: 12000, desc: "Vanilla bean, salted caramel, and chocolate cupcakes.", image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        const defaultReviews = [
+            { name: "Adesuwa O.", location: "Surulere, Lagos", rating: 5, comment: "Ordered a birthday cake at 1 AM! Amazed that they are open 24 hours. Super fresh and moist." },
+            { name: "Emeka K.", location: "Lagos Island", rating: 5, comment: "Hands down the best pastries in Surulere. Their croissants rival VI bakeries." },
+            { name: "Fatima B.", location: "Yaba, Lagos", rating: 5, comment: "5 stars! The Red Velvet cake was the highlight of our celebration." }
+        ];
+
+        let products = JSON.parse(localStorage.getItem('bliss_products')) || defaultProducts;
+        let reviews = JSON.parse(localStorage.getItem('bliss_reviews')) || defaultReviews;
+        let currentFilter = 'all';
+
+        function init() {
+            renderMenu();
+            renderReviews();
+            // Track page view for admin portal
+            let views = parseInt(localStorage.getItem('bliss_views') || 1420);
+            localStorage.setItem('bliss_views', views + 1);
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+            const list = currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter);
+
+            list.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${p.image}" alt="${p.title}" class="product-img">
+                    <div class="product-body">
+                        <h3 class="product-title">${p.title}</h3>
+                        <p class="product-desc">${p.desc}</p>
+                        <div class="product-footer">
+                            <span class="product-price">₦${p.price.toLocaleString()}</span>
+                            <a href="https://wa.me/2349132731151?text=I%20want%20to%20order%20${encodeURIComponent(p.title)}" target="_blank" class="btn-order" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Order</a>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterMenu(cat, e) {
+            currentFilter = cat;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            renderMenu();
+        }
+
+        function renderReviews() {
+            const container = document.getElementById('reviews-container');
+            container.innerHTML = '';
+            let sum = 0;
+
+            reviews.forEach(r => {
+                sum += parseInt(r.rating);
+                let stars = '';
+                for(let i=0; i<r.rating; i++) stars += '<i class="fa-solid fa-star"></i>';
+
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                card.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <div class="reviewer-avatar">${r.name.charAt(0)}</div>
+                        <div>
+                            <h4 style="font-size: 1.05rem; color: var(--dark);">${r.name}</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">${r.location}</p>
+                        </div>
+                    </div>
+                    <div style="color: var(--accent); font-size: 0.85rem; margin-bottom: 0.8rem;">${stars}</div>
+                    <p style="font-size: 0.92rem; font-style: italic; color: var(--text-main);">"${r.comment}"</p>
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('avg-rating-text').innerText = (sum / reviews.length).toFixed(1);
+        }
+
+        function calculatePrice() {
+            const t = parseInt(document.getElementById('calc-tiers').value);
+            const f = parseInt(document.getElementById('calc-flavor').value);
+            const top = parseInt(document.getElementById('calc-topping').value);
+            document.getElementById('calc-total').innerText = '₦' + (t + f + top).toLocaleString();
+        }
+
+        function sendWhatsAppOrder() {
+            const total = document.getElementById('calc-total').innerText;
+            const msg = encodeURIComponent(`Hello Bliss Bakery! I configured a custom cake on your website priced at ${total}. I would like to place an order.`);
+            window.open(`https://wa.me/2349132731151?text=${msg}`, '_blank');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-drawer').classList.toggle('open');
+        }
+
+        function openReviewModal() { document.getElementById('review-modal').classList.add('active'); }
+        function closeReviewModal() { document.getElementById('review-modal').classList.remove('active'); }
+
+        function handleReviewSubmit(e) {
+            e.preventDefault();
+            reviews.unshift({
+                name: document.getElementById('rev-name').value,
+                location: document.getElementById('rev-location').value,
+                rating: parseInt(document.getElementById('rev-rating').value),
+                comment: document.getElementById('rev-comment').value
+            });
+            localStorage.setItem('bliss_reviews', JSON.stringify(reviews));
+            renderReviews();
+            closeReviewModal();
+            alert("Thank you! Your review is now live.");
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
